@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: 123fakturera-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DB_HOST
+        fromDatabase:
+          name: 123fakturera-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: 123fakturera-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: 123fakturera-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: 123fakturera-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: 123fakturera-db
+          property: password
+      - key: FRONTEND_URL
+        value: https://your-frontend-app.onrender.com
+
+databases:
+  - name: 123fakturera-db
+    plan: free
+    databaseName: 123fakturera
+    user: 123fakturera_user
